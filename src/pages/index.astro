@@ -3,7 +3,7 @@ import profile from "../data/profile.json";
 import "../styles/global.css";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/dm-sans";
-const title = `${profile.name} — Software Developer`;
+const title = `${profile.name} — ${profile.role}`;
 ---
 
 <!doctype html>
@@ -31,6 +31,7 @@ const title = `${profile.name} — Software Developer`;
       </a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">
           Contact <span aria-hidden="true">↗</span>
@@ -40,7 +41,7 @@ const title = `${profile.name} — Software Developer`;
     <main id="main">
       <section class="hero wrap" aria-labelledby="intro">
         <div class="eyebrow">
-          <span class="dot"></span> SOFTWARE DEVELOPER{" "}
+          <span class="dot"></span> FULL-STACK &amp; MOBILE DEVELOPER{" "}
           <span class="hero-location">/ {profile.location}</span>
         </div>
         <h1 id="intro">
@@ -52,9 +53,10 @@ const title = `${profile.name} — Software Developer`;
           <div>
             <p class="intro-name">I'm Mustapha Annouaoui.</p>
             <p class="intro-text">
-              I build backend services and mobile apps — from payment workflows
-              in <strong>NestJS</strong> to everyday experiences in{" "}
-              <strong>Flutter</strong>.
+              3 years shipping production fintech software end-to-end — from{" "}
+              <strong>NestJS &amp; PostgreSQL</strong> APIs and{" "}
+              <strong>Next.js</strong> operations dashboards to{" "}
+              <strong>Flutter</strong> mobile apps.
             </p>
             <div class="actions">
               <a class="button primary" href="#work">
@@ -71,26 +73,27 @@ const title = `${profile.name} — Software Developer`;
           </div>
           <aside class="hero-note">
             <span class="mono">CURRENTLY AT</span>
-            <a href="https://ora.ma/">
-              Ora Technologies <span aria-hidden="true">↗</span>
+            <a href={profile.companyUrl}>
+              {profile.company} <span aria-hidden="true">↗</span>
             </a>
             <p>
-              Payment services.
+              Solo-built ORA Cash Pro.
               <br />
-              Mobile experiences.
+              Backend API, admin dashboard,
               <br />
-              The systems that connect them.
+              and field-agent mobile app.
             </p>
           </aside>
         </div>
         <div class="stack-strip">
-          <span class="mono">MY TOOLKIT</span>
+          <span class="mono">CORE STACK</span>
           <span>TypeScript</span>
           <span>NestJS</span>
+          <span>Next.js</span>
           <span>PostgreSQL</span>
           <span>Flutter</span>
-          <span>Rust</span>
           <span>Docker</span>
+          <span>OpenAPI</span>
         </div>
       </section>
       <section
@@ -107,60 +110,78 @@ const title = `${profile.name} — Software Developer`;
           </h2>
         </div>
         <div class="job-meta">
-          <a href="https://ora.ma/">
+          <a href={profile.companyUrl}>
             {profile.company} <span aria-hidden="true">↗</span>
           </a>
           <span>{profile.jobTitle}</span>
           <span>{profile.dates}</span>
         </div>
+
+        <article class="product flagship">
+          <div class="product-top">
+            <span class="mono">{profile.flagship.label}</span>
+            <a
+              class="flagship-link"
+              href={profile.flagship.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {profile.flagship.urlLabel} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <h3>{profile.flagship.name}</h3>
+          <p class="flagship-desc">{profile.flagship.description}</p>
+          <div class="pillar-grid">
+            {profile.flagship.pillars.map((pillar) => (
+              <div class="pillar">
+                <h4>{pillar.title}</h4>
+                <p>{pillar.detail}</p>
+              </div>
+            ))}
+          </div>
+          <ul class="flagship-highlights">
+            {profile.flagship.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <div class="tags">
+            {profile.flagship.tags.map((tag) => (
+              <span>{tag}</span>
+            ))}
+          </div>
+        </article>
+
         <div class="product-grid">
-          <article class="product cash">
-            <div class="product-top">
-              <span class="mono">BACKEND DEVELOPMENT</span>
-            </div>
-            <h3>Ora Cash</h3>
-            <p>
-              Backend services for a payment application and the tools its
-              operations team uses.
-            </p>
-            <ul>
-              <li>Authentication & role-based access</li>
-              <li>Wallet & transaction management</li>
-              <li>Audit logs, dashboards & exports</li>
-            </ul>
-            <div class="tags">
-              <span>NestJS</span>
-              <span>PostgreSQL</span>
-              <span>Kafka</span>
-            </div>
-          </article>
-          <article class="product kooul">
-            <div class="product-top">
-              <span class="mono">MOBILE DEVELOPMENT</span>
-            </div>
-            <h3>Kooul</h3>
-            <p>
-              A Flutter app that takes an order from product discovery through
-              checkout to delivery tracking.
-            </p>
-            <ul>
-              <li>Authentication, browsing & checkout</li>
-              <li>Order management & real-time tracking</li>
-              <li>Notifications, maps & analytics</li>
-            </ul>
-            <div class="tags">
-              <span>Flutter</span>
-              <span>Dart</span>
-              <span>iOS & Android</span>
-            </div>
-          </article>
+          {profile.products.map((product) => (
+            <article class:list={["product", product.variant]}>
+              <div class="product-top">
+                <span class="mono">{product.label}</span>
+              </div>
+              <h3>{product.name}</h3>
+              <p>{product.description}</p>
+              <ul>
+                {product.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+              <div class="tags">
+                {product.tags.map((tag) => (
+                  <span>{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-      <section class="projects wrap" aria-labelledby="projects-title">
+      <section
+        class="projects wrap"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
         <div class="section-heading horizontal">
           <div>
             <span class="mono">02 / SELECTED PROJECTS</span>
-            <h2 id="projects-title">Built to understand.</h2>
+            <h2 id="projects-title">Shipped &amp; built from scratch.</h2>
           </div>
           <a class="text-link" href={profile.github}>
             View GitHub <span aria-hidden="true">↗</span>
@@ -173,29 +194,30 @@ const title = `${profile.name} — Software Developer`;
                 class:list={["project-art", project.kind]}
                 aria-hidden="true"
               >
-                {project.kind === "pong" ? (
+                {project.kind === "quran" ? (
+                  <div class="quran-art">
+                    <span>OFFLINE-FIRST · 5 PLATFORMS</span>
+                    <b>
+                      Read, listen &amp;
+                      <br />
+                      memorize anywhere.
+                    </b>
+                    <small>12 reciters · 5 languages · Tajweed</small>
+                  </div>
+                ) : project.kind === "pong" ? (
                   <div class="pong-court">
                     <i class="paddle one"></i>
                     <i class="paddle two"></i>
                     <i class="ball"></i>
                     <span>03 : 02</span>
                   </div>
-                ) : project.kind === "server" ? (
+                ) : (
                   <div class="server-art">
                     <span>GET / HTTP/1.1</span>
                     <b>
                       200 OK<span>_</span>
                     </b>
                     <small>connection: keep-alive</small>
-                  </div>
-                ) : (
-                  <div class="rust-art">
-                    <span>docker compose up</span>
-                    <b>
-                      Four services.
-                      <br />
-                      One environment.
-                    </b>
                   </div>
                 )}
               </div>
@@ -210,6 +232,19 @@ const title = `${profile.name} — Software Developer`;
                 </h3>
                 <p class="project-summary">{project.summary}</p>
                 <p>{project.detail}</p>
+                {project.links && (
+                  <div class="store-links">
+                    {project.links.map((link) => (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                )}
                 <div class="tags">
                   {project.tags.map((tag) => (
                     <span>{tag}</span>
@@ -227,17 +262,18 @@ const title = `${profile.name} — Software Developer`;
             <h2>
               A foundation in systems.
               <br />
-              <span>A focus on useful software.</span>
+              <span>A focus on shipped products.</span>
             </h2>
             <p>
               I studied computer science at <strong>1337 Coding School</strong>,
-              where projects took me from C and C++ to networking and backend
-              development.
+              where projects took me from C and C++ to networking, Docker
+              infrastructure, and real-time backend systems.
             </p>
             <p>
-              At Ora Technologies, I work across backend and mobile development.
-              I enjoy understanding how the pieces fit together: the API, the
-              database, and the experience on the other side of the screen.
+              Over the past three years at Ora Technologies, I've grown into
+              owning full products across backend APIs, web dashboards, and
+              cross-platform mobile apps — pairing clean architecture and
+              automated testing with pragmatic product delivery.
             </p>
             <div class="education">
               <span class="mono">EDUCATION</span>
@@ -275,9 +311,9 @@ const title = `${profile.name} — Software Developer`;
         </a>
         <div class="contact-bottom">
           <p>
-            {profile.location}
+            {profile.location} · Open to full-stack, backend &amp; mobile roles
             <br />
-            Arabic & English
+            Arabic &amp; English
           </p>
           <div>
             <a href={profile.linkedin}>LinkedIn ↗</a>

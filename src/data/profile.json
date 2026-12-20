@@ -1,29 +1,122 @@
 {
   "name": "Mustapha Annouaoui",
-  "role": "Software Developer",
+  "role": "Full-Stack & Mobile Software Developer",
   "location": "Casablanca, Morocco",
   "email": "mostafaanawawi@gmail.com",
   "phone": "+212 606 434 670",
   "github": "https://github.com/TN19N",
   "linkedin": "https://www.linkedin.com/in/mustapha-annouaoui/",
   "website": "https://tn19n.github.io/",
-  "summary": "Software developer building backend services with NestJS, PostgreSQL, and Kafka, alongside Flutter applications for iOS and Android. At Ora Technologies, my work spans payment services, internal tools, and the Kooul mobile app.",
+  "summary": "Software developer with 3 years of experience building production fintech systems across backend APIs, web dashboards, and mobile apps. Solo-developed ORA Cash Pro (NestJS, PostgreSQL, Next.js, Flutter) for B2B cash collection in Morocco, and shipped Quran Everywhere across five platforms.",
   "company": "Ora Technologies",
-  "jobTitle": "Junior Software Developer",
-  "dates": "Dec 2023 - Present",
+  "companyUrl": "https://ora.ma/",
+  "jobTitle": "Software Developer",
+  "dates": "Dec 2023 – Present",
+  "flagship": {
+    "label": "SOLO-DEVELOPED PLATFORM",
+    "name": "ORA Cash Pro",
+    "url": "https://play.google.com/store/apps/details?id=com.oracash.pro",
+    "urlLabel": "Google Play",
+    "description": "End-to-end B2B cash-collection and merchant wallet platform for Morocco. Solo-developed the full stack across the backend API, the admin & partner web dashboard, and the field-agent mobile app.",
+    "pillars": [
+      {
+        "title": "Backend API",
+        "detail": "NestJS, TypeScript, and PostgreSQL REST API powering authentication, role-based access control, partner & agent management, cash-collection tasks, wallet workflows, and document handling."
+      },
+      {
+        "title": "Admin & Partner Dashboard",
+        "detail": "Next.js, React, and TypeScript web dashboard (FR/EN) for businesses and operations teams to manage agents, customers, collection tasks, payment proofs, wallets, and reporting."
+      },
+      {
+        "title": "Field Agent App",
+        "detail": "Flutter mobile app for iOS and Android (AR/FR/EN) enabling field agents to receive collection tasks, record payments, track activity, and manage wallet operations."
+      }
+    ],
+    "highlights": [
+      "End-to-end ownership from architecture and API design to production web and mobile delivery",
+      "Shared OpenAPI contract driving generated, type-safe clients across web and mobile",
+      "Containerized deployment with automated CI/CD, database migrations, and error monitoring",
+      "Comprehensive automated testing across backend, web dashboard, and mobile workflows"
+    ],
+    "tags": [
+      "NestJS",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Flutter",
+      "OpenAPI",
+      "Docker",
+      "CI/CD"
+    ]
+  },
+  "products": [
+    {
+      "label": "BACKEND & INTEGRATIONS",
+      "name": "Ora Cash & Payment Gateway",
+      "description": "Core backend services for Ora Cash, its internal operations panel, and external payment gateway integrations.",
+      "bullets": [
+        "Authentication, RBAC & transaction modules",
+        "Admin panel audit logs, dashboards & exports",
+        "Kafka messaging & third-party API integrations"
+      ],
+      "tags": ["NestJS", "PostgreSQL", "Kafka", "REST APIs"],
+      "variant": "cash"
+    },
+    {
+      "label": "MOBILE DEVELOPMENT",
+      "name": "Kooul",
+      "description": "A Flutter consumer app taking orders from product discovery through checkout to live delivery tracking.",
+      "bullets": [
+        "Authentication, browsing & checkout flows",
+        "Order management & real-time tracking",
+        "Push notifications, maps, analytics & secure storage"
+      ],
+      "tags": ["Flutter", "Dart", "iOS & Android", "Firebase"],
+      "variant": "kooul"
+    }
+  ],
   "bullets": [
-    "Built <b>NestJS and PostgreSQL</b> services for Ora Cash, including authentication, role-based access control, and transaction-related modules.",
-    "Developed backend features for the Ora Cash admin panel: <b>audit logs, dashboards, exports, and wallet and transaction management</b>.",
-    "Integrated APIs and messaging infrastructure using <b>Kafka</b>, with validation and monitoring to support service reliability.",
-    "Developed the <b>Kooul Flutter app for iOS and Android</b>, covering authentication, browsing, checkout, order management, and real-time tracking.",
-    "Integrated push notifications, analytics, remote configuration, maps, and secure local storage into mobile workflows."
+    "Solo-developed and shipped <b>ORA Cash Pro</b> end-to-end across a <b>NestJS / PostgreSQL</b> API, a <b>Next.js / React</b> admin & partner dashboard (FR/EN), and a <b>Flutter</b> field-agent app (iOS/Android, AR/FR/EN).",
+    "Designed and delivered backend modules for authentication, RBAC, partner & agent management, cash-collection workflows, digital wallet operations, and document handling.",
+    "Standardized typed API client generation across web and mobile from a shared <b>OpenAPI</b> contract, backed by automated unit, integration, and end-to-end tests.",
+    "Built containerized deployment and release workflows with <b>Docker</b>, automated <b>CI/CD</b>, database migrations, and production monitoring.",
+    "Developed <b>Ora Cash</b> backend & admin panel features (auth, RBAC, audit logs, dashboards, exports), <b>Kafka</b> messaging, payment gateway integrations, and the <b>Kooul Flutter app</b> (checkout, real-time tracking, notifications, maps)."
   ],
   "projects": [
     {
+      "name": "Quran Everywhere",
+      "type": "SHIPPED CROSS-PLATFORM APP",
+      "summary": "An offline-first Quran reader live on Android, Web, Linux, and Windows.",
+      "detail": "Built and published solo with Flutter and Dart: Uthmani & IndoPak scripts, Tajweed coloring, 12 reciters with offline audio, memorization drills, Khatmah plans, optional cross-device sync, and 5 UI languages (AR, EN, ID, TR, UR).",
+      "tags": ["Flutter", "Dart", "Offline-First", "Cross-Platform"],
+      "url": "https://quraneverywhere.com",
+      "links": [
+        { "label": "Web", "url": "https://quraneverywhere.com" },
+        {
+          "label": "Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.quraneverywhere.quraneverywhere"
+        },
+        {
+          "label": "Microsoft Store",
+          "url": "https://apps.microsoft.com/detail/9p37qgtm4ccq?ocid=webpdpshare"
+        },
+        {
+          "label": "Snap Store",
+          "url": "https://snapcraft.io/quran-everywhere"
+        },
+        {
+          "label": "AppGallery",
+          "url": "https://appgallery.huawei.com/#/app/C118424235"
+        }
+      ],
+      "kind": "quran"
+    },
+    {
       "name": "ft_transcendence",
       "type": "REAL-TIME APPLICATION",
-      "summary": "A multiplayer Pong game with chat and live notifications.",
-      "detail": "Led backend development: core APIs, JWT authentication, real-time sockets, and CI/CD with GitHub Actions.",
+      "summary": "A multiplayer Pong game with real-time chat and live notifications.",
+      "detail": "Led backend development: REST APIs, JWT authentication, WebSocket gameplay and chat via Socket.IO, PostgreSQL schema, Docker setup, and GitHub Actions CI/CD.",
       "tags": ["NestJS", "Socket.IO", "PostgreSQL", "Docker"],
       "url": "https://github.com/TN19N/ft_transcendence",
       "kind": "pong"
@@ -32,40 +125,45 @@
       "name": "WebServ",
       "type": "SYSTEMS PROGRAMMING",
       "summary": "An HTTP/1.1 server built from scratch in C++.",
-      "detail": "Built with a teammate, using non-blocking I/O and multiplexing for concurrent connections; supports CGI, chunked transfers, and keep-alive.",
-      "tags": ["C++", "HTTP/1.1", "Non-blocking I/O"],
+      "detail": "Built with a teammate using non-blocking I/O and multiplexing for concurrent connections, supporting CGI execution, chunked transfers, and keep-alive connections.",
+      "tags": ["C++", "HTTP/1.1", "Non-blocking I/O", "Networking"],
       "url": "https://github.com/TN19N/WebServ",
       "kind": "server"
-    },
-    {
-      "name": "Inception",
-      "type": "CONTAINER INFRASTRUCTURE",
-      "summary": "A multi-service environment built with Docker Compose.",
-      "detail": "Orchestrated WordPress, Nginx, MariaDB, and Redis, with network configuration, container security, and service automation.",
-      "tags": ["Docker Compose", "Nginx", "MariaDB", "Redis"],
-      "url": "https://github.com/TN19N/inception",
-      "kind": "infra"
     }
   ],
   "skills": {
-    "Backend": [
+    "Backend & APIs": [
       "TypeScript",
-      "NestJS / Node.js",
-      "PostgreSQL",
+      "Node.js / NestJS",
+      "PostgreSQL / TypeORM",
       "Kafka",
-      "REST APIs",
+      "REST & OpenAPI",
       "Socket.IO"
     ],
-    "Mobile": ["Dart", "Flutter", "iOS / Android"],
-    "Systems & tools": [
-      "Rust",
-      "C / C++",
-      "Docker",
-      "Git / GitHub Actions",
-      "Linux / UNIX",
-      "Networking"
+    "Frontend & Web": [
+      "Next.js",
+      "React",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Radix / shadcn UI",
+      "Internationalization (i18n)"
     ],
-    "Additional": ["Python"]
+    "Mobile": [
+      "Flutter",
+      "Dart",
+      "iOS & Android",
+      "BLoC / go_router",
+      "Firebase",
+      "Offline-First Apps"
+    ],
+    "DevOps & Testing": [
+      "Docker",
+      "CI/CD Pipelines",
+      "Git / GitHub Actions",
+      "Error Monitoring",
+      "Unit, Integration & E2E Testing"
+    ],
+    "Systems & Languages": ["Rust", "C / C++", "Python", "Linux / UNIX"]
   },
-  "languages": ["Arabic - Native", "English - Business level"]
+  "languages": ["Arabic — Native", "English — Business level"]
 }
