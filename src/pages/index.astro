@@ -4,6 +4,8 @@ import "../styles/global.css";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/dm-sans";
 const title = `${profile.name} — ${profile.role}`;
+const telHref = `tel:${profile.phone.replace(/\s+/g, "")}`;
+const primaryEdu = profile.education[0];
 ---
 
 <!doctype html>
@@ -55,8 +57,8 @@ const title = `${profile.name} — ${profile.role}`;
             <p class="intro-text">
               3 years shipping production fintech software end-to-end — from{" "}
               <strong>NestJS &amp; PostgreSQL</strong> APIs and{" "}
-              <strong>Next.js</strong> operations dashboards to{" "}
-              <strong>Flutter</strong> mobile apps.
+              <strong>Next.js</strong> dashboards to <strong>Flutter</strong>{" "}
+              mobile apps used daily by live agents.
             </p>
             <div class="actions">
               <a class="button primary" href="#work">
@@ -79,12 +81,32 @@ const title = `${profile.name} — ${profile.role}`;
             <p>
               Solo-built ORA Cash Pro.
               <br />
-              Backend API, admin dashboard,
+              Daily field-agent transactions.
               <br />
-              and field-agent mobile app.
+              3,000+ downloads on Quran Everywhere.
             </p>
           </aside>
         </div>
+        <dl class="hero-facts" aria-label="Quick profile facts">
+          <div>
+            <dt class="mono">LOCATION</dt>
+            <dd>{profile.location}</dd>
+          </div>
+          <div>
+            <dt class="mono">LANGUAGES</dt>
+            <dd>Arabic (Native) · English (Business)</dd>
+          </div>
+          <div>
+            <dt class="mono">EXPERIENCE</dt>
+            <dd>3 years · Production fintech</dd>
+          </div>
+          <div>
+            <dt class="mono">DIRECT EMAIL</dt>
+            <dd>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </dd>
+          </div>
+        </dl>
         <div class="stack-strip">
           <span class="mono">CORE STACK</span>
           <span>TypeScript</span>
@@ -131,6 +153,11 @@ const title = `${profile.name} — ${profile.role}`;
           </div>
           <h3>{profile.flagship.name}</h3>
           <p class="flagship-desc">{profile.flagship.description}</p>
+          <ul class="flagship-metrics" aria-label="Platform highlights">
+            {profile.flagship.metrics.map((metric) => (
+              <li>{metric}</li>
+            ))}
+          </ul>
           <div class="pillar-grid">
             {profile.flagship.pillars.map((pillar) => (
               <div class="pillar">
@@ -191,19 +218,21 @@ const title = `${profile.name} — ${profile.role}`;
           {profile.projects.map((project, i) => (
             <article class="project-row">
               <div
-                class:list={["project-art", project.kind]}
-                aria-hidden="true"
+                class:list={[
+                  "project-art",
+                  project.kind === "quran" ? "project-shot" : project.kind,
+                ]}
+                aria-hidden={project.kind === "quran" ? undefined : "true"}
               >
                 {project.kind === "quran" ? (
-                  <div class="quran-art">
-                    <span>OFFLINE-FIRST · 5 PLATFORMS</span>
-                    <b>
-                      Read, listen &amp;
-                      <br />
-                      memorize anywhere.
-                    </b>
-                    <small>12 reciters · 5 languages · Tajweed</small>
-                  </div>
+                  <img
+                    src="/images/quran-everywhere.webp"
+                    alt="Quran Everywhere two-page Mushaf spread with color-coded Tajweed"
+                    width="960"
+                    height="540"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 ) : project.kind === "pong" ? (
                   <div class="pong-court">
                     <i class="paddle one"></i>
@@ -222,9 +251,14 @@ const title = `${profile.name} — ${profile.role}`;
                 )}
               </div>
               <div class="project-copy">
-                <span class="mono">
-                  0{i + 1} / {project.type}
-                </span>
+                <div class="project-eyebrow">
+                  <span class="mono">
+                    0{i + 1} / {project.type}
+                  </span>
+                  {project.badge && (
+                    <span class="project-badge">{project.badge}</span>
+                  )}
+                </div>
                 <h3>
                   <a href={project.url}>
                     {project.name} <span aria-hidden="true">↗</span>
@@ -265,9 +299,10 @@ const title = `${profile.name} — ${profile.role}`;
               <span>A focus on shipped products.</span>
             </h2>
             <p>
-              I studied computer science at <strong>1337 Coding School</strong>,
-              where projects took me from C and C++ to networking, Docker
-              infrastructure, and real-time backend systems.
+              I studied computer science at{" "}
+              <strong>1337 Coding School (42 Network)</strong>, where projects
+              took me from C and C++ to networking, Docker infrastructure, and
+              real-time backend systems.
             </p>
             <p>
               Over the past three years at Ora Technologies, I've grown into
@@ -277,8 +312,12 @@ const title = `${profile.name} — ${profile.role}`;
             </p>
             <div class="education">
               <span class="mono">EDUCATION</span>
-              <strong>1337 Coding School · Computer Science</strong>
-              <span>Jan 2021 – Jan 2025 · Ben Guerir, Morocco</span>
+              <strong>
+                {primaryEdu.school} · {primaryEdu.degree}
+              </strong>
+              <span>
+                {primaryEdu.dates} · {primaryEdu.location}
+              </span>
             </div>
             <div class="languages">
               <span>
@@ -306,14 +345,19 @@ const title = `${profile.name} — ${profile.role}`;
           <br />
           <span>worth building?</span>
         </h2>
-        <a class="email" href={`mailto:${profile.email}`}>
-          {profile.email} <span aria-hidden="true">↗</span>
-        </a>
+        <div class="contact-links">
+          <a class="email" href={`mailto:${profile.email}`}>
+            {profile.email} <span aria-hidden="true">↗</span>
+          </a>
+          <a class="phone-link" href={telHref}>
+            {profile.phone}
+          </a>
+        </div>
         <div class="contact-bottom">
           <p>
-            {profile.location} · Open to full-stack, backend &amp; mobile roles
+            {profile.location} · Full-stack, backend &amp; mobile engineering
             <br />
-            Arabic &amp; English
+            Arabic (Native) · English (Business level)
           </p>
           <div>
             <a href={profile.linkedin}>LinkedIn ↗</a>

@@ -1,0 +1,366 @@
+{
+  "basics": {
+    "name": "Mustapha Annouaoui",
+    "headline": "Full-Stack & Mobile Software Developer",
+    "email": "mostafaanawawi@gmail.com",
+    "phone": "+212 606 434 670",
+    "location": "Casablanca, Morocco",
+    "url": {
+      "label": "tn19n.github.io",
+      "href": "https://tn19n.github.io/"
+    },
+    "customFields": [
+      {
+        "id": "languages-field",
+        "icon": "globe",
+        "name": "Languages",
+        "value": "Arabic (Native), English (Business)"
+      }
+    ],
+    "picture": {
+      "url": "",
+      "size": 64,
+      "aspectRatio": 1,
+      "borderRadius": 0,
+      "effects": {
+        "hidden": true,
+        "border": false,
+        "grayscale": false
+      }
+    }
+  },
+  "sections": {
+    "summary": {
+      "name": "Summary",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": true,
+      "id": "summary",
+      "content": "<p>Software developer with <strong>3 years of experience</strong> shipping production fintech systems end-to-end. Solo-developed <strong>ORA Cash Pro</strong> for daily field-agent transactions (NestJS, PostgreSQL, Next.js, Flutter) and independently grew <strong>Quran Everywhere</strong> to <strong>3,000+ downloads</strong> across 5 platforms.</p>"
+    },
+    "profiles": {
+      "name": "Profiles",
+      "columns": 3,
+      "separateLinks": true,
+      "visible": true,
+      "id": "profiles",
+      "items": [
+        {
+          "id": "github",
+          "visible": true,
+          "network": "GitHub",
+          "username": "TN19N",
+          "icon": "github",
+          "url": {
+            "label": "github.com/TN19N",
+            "href": "https://github.com/TN19N"
+          }
+        },
+        {
+          "id": "linkedin",
+          "visible": true,
+          "network": "LinkedIn",
+          "username": "mustapha-annouaoui",
+          "icon": "linkedin",
+          "url": {
+            "label": "linkedin.com/in/mustapha-annouaoui",
+            "href": "https://www.linkedin.com/in/mustapha-annouaoui/"
+          }
+        }
+      ]
+    },
+    "experience": {
+      "name": "Experience",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": true,
+      "id": "experience",
+      "items": [
+        {
+          "id": "ora-technologies",
+          "visible": true,
+          "company": "Ora Technologies",
+          "position": "Software Developer",
+          "location": "Casablanca, Morocco",
+          "date": "Dec 2023 – Present",
+          "summary": "<p><strong>ORA Cash Pro — B2B Cash Collection &amp; Wallet Platform (Solo-developed)</strong></p><ul><li>Solo-developed and shipped <strong>ORA Cash Pro</strong> end-to-end across a <strong>NestJS / PostgreSQL</strong> API, a <strong>Next.js / React</strong> admin &amp; partner dashboard (FR/EN), and a <strong>Flutter</strong> field-agent app (iOS/Android, AR/FR/EN) used daily for live agent transactions.</li><li>Delivered core workflows for authentication, <strong>RBAC</strong>, partner &amp; agent management, cash-collection tasks, digital wallet operations, payment proofs, and reporting.</li><li>Standardized type-safe client generation across web and mobile from a shared <strong>OpenAPI</strong> contract to keep API integrations in sync as features shipped.</li><li>Built containerized deployments with <strong>Docker</strong>, automated <strong>CI/CD pipelines</strong>, database migrations, error monitoring, and unit, integration, and <strong>E2E tests</strong> across all three apps.</li></ul><p><strong>Ora Cash, Payment Gateway &amp; Kooul Mobile App</strong></p><ul><li>Built <strong>NestJS / PostgreSQL</strong> backend services for <strong>Ora Cash</strong> and its internal admin panel, including authentication, <strong>RBAC</strong>, audit logs, dashboards, exports, and wallet/transaction modules.</li><li>Contributed to <strong>payment gateway integrations</strong> and <strong>Kafka</strong> messaging workflows, adding validation and monitoring to support service reliability.</li><li>Developed the <strong>Kooul Flutter app</strong> (iOS &amp; Android) covering checkout, order management, real-time tracking, push notifications, maps, analytics, and secure local storage.</li></ul>",
+          "url": {
+            "label": "ORA Cash Pro (Google Play)",
+            "href": "https://play.google.com/store/apps/details?id=com.oracash.pro"
+          }
+        }
+      ]
+    },
+    "projects": {
+      "name": "Selected Projects",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": true,
+      "id": "projects",
+      "items": [
+        {
+          "id": "quran-everywhere",
+          "visible": true,
+          "name": "Quran Everywhere",
+          "description": "3,000+ downloads · 5 platforms · Flutter, Dart",
+          "date": "",
+          "summary": "<p>Built and published solo with <strong>Flutter &amp; Dart</strong>; reached <strong>3,000+ downloads</strong> across Google Play, AppGallery, Microsoft Store, Snap Store, and Web. Features Uthmani &amp; IndoPak scripts, Tajweed coloring, <strong>offline tafsir</strong>, 12 reciters with offline audio, memorization drills, Khatmah plans, <strong>optional cross-device sync</strong>, and 5 UI languages (AR, EN, ID, TR, UR).</p>",
+          "keywords": ["Flutter", "Dart", "Offline-First", "Cross-Platform"],
+          "url": {
+            "label": "quraneverywhere.com",
+            "href": "https://quraneverywhere.com"
+          }
+        },
+        {
+          "id": "ft-transcendence",
+          "visible": true,
+          "name": "ft_transcendence",
+          "description": "Real-Time Multiplayer · NestJS, Socket.IO, PostgreSQL",
+          "date": "",
+          "summary": "<p>Led backend development for a real-time multiplayer Pong game: <strong>REST APIs</strong>, <strong>JWT</strong> auth, WebSocket gameplay and chat via <strong>Socket.IO</strong>, Dockerized <strong>PostgreSQL</strong>, and <strong>GitHub Actions CI/CD</strong>.</p>",
+          "keywords": ["NestJS", "Socket.IO", "PostgreSQL", "Docker"],
+          "url": {
+            "label": "GitHub",
+            "href": "https://github.com/TN19N/ft_transcendence"
+          }
+        },
+        {
+          "id": "webserv",
+          "visible": true,
+          "name": "WebServ",
+          "description": "HTTP/1.1 Server · C++, Non-blocking I/O",
+          "date": "",
+          "summary": "<p>Built an <strong>HTTP/1.1 web server</strong> from scratch in <strong>C++</strong> with a teammate using non-blocking I/O and multiplexing for concurrent connections, with CGI execution, chunked transfers, and keep-alive support.</p>",
+          "keywords": ["C++", "HTTP/1.1", "Non-blocking I/O", "Networking"],
+          "url": {
+            "label": "GitHub",
+            "href": "https://github.com/TN19N/WebServ"
+          }
+        }
+      ]
+    },
+    "skills": {
+      "name": "Technical Skills",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": true,
+      "id": "skills",
+      "items": [
+        {
+          "id": "backend",
+          "visible": true,
+          "name": "Backend & APIs",
+          "description": "",
+          "level": 0,
+          "keywords": [
+            "TypeScript",
+            "Node.js / NestJS",
+            "PostgreSQL / TypeORM",
+            "Kafka",
+            "REST & OpenAPI",
+            "Socket.IO"
+          ]
+        },
+        {
+          "id": "frontend",
+          "visible": true,
+          "name": "Frontend & Web",
+          "description": "",
+          "level": 0,
+          "keywords": [
+            "Next.js",
+            "React",
+            "TanStack Query",
+            "Tailwind CSS",
+            "Radix / shadcn UI",
+            "i18n"
+          ]
+        },
+        {
+          "id": "mobile",
+          "visible": true,
+          "name": "Mobile",
+          "description": "",
+          "level": 0,
+          "keywords": [
+            "Flutter",
+            "Dart",
+            "iOS & Android",
+            "BLoC / go_router",
+            "Firebase",
+            "Offline-First Apps"
+          ]
+        },
+        {
+          "id": "devops",
+          "visible": true,
+          "name": "DevOps & Testing",
+          "description": "",
+          "level": 0,
+          "keywords": [
+            "Docker",
+            "CI/CD Pipelines",
+            "Git / GitHub Actions",
+            "Error Monitoring",
+            "Unit, Integration & E2E Testing"
+          ]
+        },
+        {
+          "id": "systems",
+          "visible": true,
+          "name": "Systems & Languages",
+          "description": "",
+          "level": 0,
+          "keywords": [
+            "Rust",
+            "C / C++",
+            "Python",
+            "Linux / UNIX",
+            "Networking"
+          ]
+        }
+      ]
+    },
+    "education": {
+      "name": "Education",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": true,
+      "id": "education",
+      "items": [
+        {
+          "id": "1337",
+          "visible": true,
+          "institution": "1337 Coding School (42 Network)",
+          "studyType": "Computer Science",
+          "area": "Ben Guerir, Morocco",
+          "score": "",
+          "date": "Jan 2021 – Jan 2025",
+          "summary": "",
+          "url": {
+            "label": "",
+            "href": ""
+          }
+        },
+        {
+          "id": "bac",
+          "visible": true,
+          "institution": "Suleiman Al-Roudani High School",
+          "studyType": "Baccalaureate in Mathematics",
+          "area": "",
+          "score": "",
+          "date": "2018 – 2020",
+          "summary": "",
+          "url": {
+            "label": "",
+            "href": ""
+          }
+        }
+      ]
+    },
+    "languages": {
+      "name": "Languages",
+      "columns": 2,
+      "separateLinks": true,
+      "visible": true,
+      "id": "languages",
+      "items": [
+        {
+          "id": "ar",
+          "visible": true,
+          "name": "Arabic",
+          "description": "Native",
+          "level": 5
+        },
+        {
+          "id": "en",
+          "visible": true,
+          "name": "English",
+          "description": "Business level",
+          "level": 4
+        }
+      ]
+    },
+    "awards": {
+      "name": "Awards",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": false,
+      "id": "awards",
+      "items": []
+    },
+    "certifications": {
+      "name": "Certifications",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": false,
+      "id": "certifications",
+      "items": []
+    },
+    "interests": {
+      "name": "Interests",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": false,
+      "id": "interests",
+      "items": []
+    },
+    "publications": {
+      "name": "Publications",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": false,
+      "id": "publications",
+      "items": []
+    },
+    "references": {
+      "name": "References",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": false,
+      "id": "references",
+      "items": []
+    },
+    "volunteer": {
+      "name": "Volunteering",
+      "columns": 1,
+      "separateLinks": true,
+      "visible": false,
+      "id": "volunteer",
+      "items": []
+    },
+    "custom": {}
+  },
+  "metadata": {
+    "template": "azurill",
+    "layout": [
+      [
+        ["summary", "experience", "projects", "skills", "education"],
+        ["profiles", "languages"]
+      ]
+    ],
+    "css": { "value": "", "visible": false },
+    "page": {
+      "margin": 14,
+      "format": "a4",
+      "options": { "breakLine": false, "pageNumbers": false }
+    },
+    "theme": {
+      "background": "#ffffff",
+      "text": "#1a221c",
+      "primary": "#1f3329"
+    },
+    "typography": {
+      "font": {
+        "family": "DM Sans",
+        "subset": "latin",
+        "variants": ["regular", "500", "600", "700"],
+        "size": 12.5
+      },
+      "lineHeight": 1.45,
+      "hideIcons": false,
+      "underlineLinks": false
+    },
+    "notes": "Import into https://rxresu.me/ to customize visually. Synced with src/data/profile.json."
+  }
+}
