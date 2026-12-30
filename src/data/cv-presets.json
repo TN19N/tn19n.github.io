@@ -1,0 +1,79 @@
+{
+  "default": {
+    "roleTitle": "Full-Stack & Mobile Software Developer",
+    "catchphrase": "Software developer with <b>3 years of experience</b> shipping production fintech systems end-to-end. Solo-developed <b>ORA Cash Pro</b> for daily field-agent transactions (NestJS, PostgreSQL, Next.js, Flutter) and independently grew <b>Quran Everywhere</b> to <b>3,000+ downloads</b> across 5 platforms.",
+    "skillOrder": [
+      "Backend & APIs",
+      "Frontend & Web",
+      "Mobile",
+      "DevOps & Testing",
+      "Systems & Languages"
+    ],
+    "highlightTerms": []
+  },
+  "fullstack": {
+    "roleTitle": "Full-Stack Software Developer",
+    "catchphrase": "Full-stack engineer with <b>3 years of experience</b> owning production fintech products from <b>PostgreSQL &amp; NestJS</b> APIs to <b>Next.js / React</b> dashboards and mobile clients. Solo-developed <b>ORA Cash Pro</b> (used daily by field agents) with shared <b>OpenAPI</b> contracts and automated CI/CD.",
+    "skillOrder": [
+      "Frontend & Web",
+      "Backend & APIs",
+      "DevOps & Testing",
+      "Mobile",
+      "Systems & Languages"
+    ],
+    "highlightTerms": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "OpenAPI",
+      "CI/CD"
+    ]
+  },
+  "backend": {
+    "roleTitle": "Backend & Systems Software Developer",
+    "catchphrase": "Backend developer with <b>3 years of experience</b> building reliable fintech APIs, event-driven workflows, and relational data models with <b>TypeScript, NestJS, PostgreSQL, and Kafka</b>. Solo-architected the <b>ORA Cash Pro</b> API serving daily field-agent transactions and built an <b>HTTP/1.1 server</b> in C++.",
+    "skillOrder": [
+      "Backend & APIs",
+      "DevOps & Testing",
+      "Systems & Languages",
+      "Frontend & Web",
+      "Mobile"
+    ],
+    "highlightTerms": [
+      "PostgreSQL",
+      "TypeORM",
+      "NestJS",
+      "Kafka",
+      "OpenAPI",
+      "REST",
+      "Socket.IO",
+      "Docker",
+      "C++",
+      "Rust",
+      "Python"
+    ]
+  },
+  "mobile": {
+    "roleTitle": "Flutter & Mobile Software Developer",
+    "catchphrase": "Mobile developer with <b>3 years of experience</b> shipping production <b>Flutter &amp; Dart</b> apps across iOS, Android, Desktop, and Web. Built the <b>ORA Cash Pro</b> field-agent app (daily transactions), contributed to <b>Kooul</b>, and grew <b>Quran Everywhere</b> to <b>3,000+ downloads</b> across 5 platforms.",
+    "skillOrder": [
+      "Mobile",
+      "Backend & APIs",
+      "Frontend & Web",
+      "DevOps & Testing",
+      "Systems & Languages"
+    ],
+    "highlightTerms": [
+      "Flutter",
+      "Dart",
+      "iOS",
+      "Android",
+      "BLoC",
+      "Firebase",
+      "Offline-First",
+      "OpenAPI"
+    ]
+  }
+}

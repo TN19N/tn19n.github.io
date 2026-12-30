@@ -120,6 +120,7 @@ h1,
 h2,
 h3 {
   font-family: "Manrope Variable", sans-serif;
+  text-wrap: balance;
 }
 h1 {
   font-size: clamp(56px, 6.7vw, 89px);
@@ -139,6 +140,10 @@ h2 {
 }
 h3 {
   font-weight: 600;
+}
+p,
+li {
+  text-wrap: pretty;
 }
 p {
   line-height: 1.7;
@@ -204,6 +209,30 @@ p {
 .hero-note p {
   font-size: 14px;
   color: var(--muted);
+}
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  margin: 0;
+}
+.hero-facts dt {
+  font-size: 9.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.hero-facts dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.hero-facts dd a {
+  border-bottom: 1px solid #a8afa1;
+  padding-bottom: 1px;
 }
 .stack-strip {
   border-block: 1px solid var(--line);
@@ -278,6 +307,24 @@ p {
   line-height: 1.7;
   color: #d6dcd3;
   max-width: 780px;
+}
+.flagship-metrics {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.flagship-metrics li {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--lime);
+  background: rgba(212, 239, 147, 0.1);
+  border: 1px solid rgba(212, 239, 147, 0.26);
+  border-radius: 999px;
+  padding: 5px 12px;
 }
 .pillar-grid {
   display: grid;
@@ -389,6 +436,27 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.project-shot {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #d4d7cc;
+  background: #f4f2ec;
+  box-shadow: 0 10px 28px rgba(31, 51, 41, 0.08);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.project-shot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(31, 51, 41, 0.13);
+}
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 .quran {
   background: #1f3329;
@@ -512,6 +580,25 @@ p {
     sans-serif;
   letter-spacing: -1px;
 }
+.project-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.project-eyebrow > .mono {
+  font-size: 9px;
+  color: var(--muted);
+}
+.project-badge {
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--green);
+  background: #e1e9dc;
+  border: 1px solid #c3d0ba;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
 .project-copy > .mono {
   font-size: 9px;
   color: var(--muted);
@@ -614,6 +701,12 @@ p {
 .contact h2 span {
   color: #76856c;
 }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 34px;
+}
 .email {
   font-size: clamp(18px, 2.8vw, 31px);
   letter-spacing: -0.6px;
@@ -621,6 +714,17 @@ p {
   gap: 35px;
   border-bottom: 1px solid #7d8d70;
   padding-bottom: 10px;
+}
+.phone-link {
+  font-size: clamp(15px, 1.8vw, 20px);
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid #b5beb0;
+  padding-bottom: 6px;
+  white-space: nowrap;
+}
+.phone-link:hover {
+  color: var(--ink);
 }
 .contact-bottom {
   display: flex;
@@ -661,6 +765,9 @@ footer {
   .hero-bottom {
     gap: 40px;
     grid-template-columns: 1fr 220px;
+  }
+  .hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .project-row {
     grid-template-columns: 280px 1fr;
@@ -721,6 +828,17 @@ footer {
     grid-template-columns: 1fr;
     gap: 32px;
     padding-bottom: 34px;
+  }
+  .hero-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    padding: 16px 0;
+  }
+  .hero-facts > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .hero-facts dd {
+    font-size: 12px;
   }
   .intro-name {
     font-size: 17px;
@@ -821,6 +939,9 @@ footer {
   .project-art {
     height: 200px;
   }
+  .project-shot {
+    height: auto;
+  }
   .project-copy h3 {
     font-size: 26px;
   }
@@ -867,8 +988,12 @@ footer {
   :root {
     scroll-behavior: auto;
   }
-  .button:hover {
+  .button:hover,
+  .project-shot:hover {
     transform: none;
+  }
+  .project-shot {
+    transition: none;
   }
 }
 @media print {
