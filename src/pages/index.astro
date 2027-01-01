@@ -1,6 +1,6 @@
 ---
 import profile from "../data/profile.json";
-import { archiveRepos, timeline } from "../data/extras";
+import { archiveRepos, productLinks, timeline } from "../data/extras";
 import Header from "../components/Header.astro";
 import Icon from "../components/Icon.astro";
 import OraArchitecture from "../components/OraArchitecture.astro";
@@ -253,21 +253,38 @@ const personJsonLd = JSON.stringify({
         </div>
 
         <div class="product-grid" data-reveal>
-          {profile.products.map((product) => (
-            <article class:list={["product", product.variant]}>
-              <div class="product-top">
-                <span class="mono">{product.label}</span>
-              </div>
-              <h3>{product.name}</h3>
-              <p>{product.description}</p>
-              <ul>
-                {product.bullets.map((bullet) => <li>{bullet}</li>)}
-              </ul>
-              <div class="tags">
-                {product.tags.map((tag) => <span>{tag}</span>)}
-              </div>
-            </article>
-          ))}
+          {profile.products.map((product) => {
+            const links = productLinks[product.variant] || [];
+            return (
+              <article class:list={["product", product.variant]}>
+                <div class="product-top">
+                  <span class="mono">{product.label}</span>
+                </div>
+                <h3>{product.name}</h3>
+                <p>{product.description}</p>
+                <ul>
+                  {product.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+                {links.length > 0 && (
+                  <div class="product-links">
+                    {links.map((link) => (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                        <Icon name="arrow-up-right" size={12} />
+                      </a>
+                    ))}
+                  </div>
+                )}
+                <div class="tags">
+                  {product.tags.map((tag) => <span>{tag}</span>)}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

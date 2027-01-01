@@ -1,3 +1,33 @@
+export interface ProductLink {
+  label: string;
+  url: string;
+}
+
+export const productLinks: Record<string, ProductLink[]> = {
+  cash: [
+    { label: "Website", url: "https://oracash.ma/" },
+    {
+      label: "Google Play",
+      url: "https://play.google.com/store/apps/details?id=com.oracash",
+    },
+    {
+      label: "App Store",
+      url: "https://apps.apple.com/ma/app/ora-cash/id6670762251",
+    },
+  ],
+  kooul: [
+    { label: "Website", url: "https://kooul.ma/" },
+    {
+      label: "Google Play",
+      url: "https://play.google.com/store/apps/details?id=com.ora.customer",
+    },
+    {
+      label: "App Store",
+      url: "https://apps.apple.com/ma/app/kooul-food-delivery/id6502602776",
+    },
+  ],
+};
+
 export interface HttpRoute {
   id: string;
   label: string;
