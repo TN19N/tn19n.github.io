@@ -1,0 +1,82 @@
+---
+import profile from "../data/profile.json";
+import Icon from "./Icon.astro";
+
+const flagship = profile.flagship;
+
+const roles = [
+  {
+    eyebrow: "PARTNER BUSINESSES",
+    title: "Merchant & Wallet Management",
+    detail:
+      "Gives partner businesses a clear view of customers, wallet balances, and daily reporting in French and English.",
+  },
+  {
+    eyebrow: "OPERATIONS TEAMS",
+    title: "Task Dispatch & Oversight",
+    detail:
+      "Lets operations teams manage agents, assign cash-collection tasks, and review payment proofs from one back-office portal.",
+  },
+  {
+    eyebrow: "FIELD AGENTS",
+    title: "Daily Cash Collection App",
+    detail:
+      "Equips agents on iOS and Android (Arabic, French & English) to receive tasks, record payments, and track wallet activity on the go.",
+  },
+];
+
+const outcomes = [
+  "Owned solo end-to-end — from workflow design to live production rollout",
+  "Used daily by field agents handling real cash-collection volume across Morocco",
+  "Unifies operations, partners, and mobile agents on one connected platform",
+];
+
+const coreTags = ["NestJS", "Next.js", "PostgreSQL", "Flutter", "OpenAPI"];
+---
+
+<article class="product flagship" id="ora-cash-pro">
+  <div class="product-top">
+    <div class="flagship-eyebrow">
+      <span class="mono">{flagship.label}</span>
+      <span class="live-chip">
+        <span class="live-dot" aria-hidden="true"></span> Live in production
+      </span>
+    </div>
+    <a
+      class="flagship-link"
+      href={flagship.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {flagship.urlLabel}
+      <Icon name="arrow-up-right" size={13} />
+    </a>
+  </div>
+
+  <div class="flagship-header">
+    <h3>{flagship.name}</h3>
+    <p class="flagship-desc">
+      B2B cash-collection and merchant wallet platform actively used daily by
+      field agents across Morocco. Built solo to connect partner businesses,
+      operations teams, and agents in one streamlined workflow.
+    </p>
+  </div>
+
+  <div class="pillar-grid">
+    {roles.map((role) => (
+      <div class="pillar">
+        <span class="mono pillar-eyebrow">{role.eyebrow}</span>
+        <h4>{role.title}</h4>
+        <p>{role.detail}</p>
+      </div>
+    ))}
+  </div>
+
+  <ul class="flagship-highlights">
+    {outcomes.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <div class="tags flagship-footer-tags">
+    {coreTags.map((tag) => <span>{tag}</span>)}
+  </div>
+</article>

@@ -1,5 +1,8 @@
 ---
+import Icon from "../components/Icon.astro";
 import "../styles/global.css";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/dm-sans";
 ---
 
 <!doctype html>
@@ -7,20 +10,64 @@ import "../styles/global.css";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Page not found — Mustapha Annouaoui</title>
+    <title>404 Not Found — Mustapha Annouaoui</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme =
+            saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
   </head>
   <body>
-    <main class="wrap contact">
+    <header class="site-header">
+      <div class="nav wrap">
+        <a href="/" class="brand" aria-label="Mustapha Annouaoui, home">
+          ma<span>.</span>
+        </a>
+        <a href="/" class="text-link">
+          Return home
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap notfound-main">
       <span class="mono">404 / PAGE NOT FOUND</span>
       <h1>
-        This page has moved
+        This route returned
         <br />
-        or is no longer here.
+        <span>404 Not Found.</span>
       </h1>
-      <p>You can find my experience, projects, and CV on the homepage.</p>
+      <div class="http-sim notfound-card">
+        <div class="http-chrome">
+          <div class="http-dots" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
+          <span class="http-host">webserv · error_page 404</span>
+        </div>
+        <div class="http-frame">
+          <pre><code>HTTP/1.1 404 Not Found
+Server: tn19n.github.io
+Content-Type: text/html; charset=utf-8
+
+The page you requested has moved or does not exist.</code></pre>
+        </div>
+      </div>
       <div class="actions">
         <a class="button primary" href="/">
-          Go to the homepage →
+          Go to the homepage
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a class="button outline" href="/Mustapha_Annouaoui_CV.pdf" download>
+          Download CV
+          <Icon name="download" size={15} />
         </a>
       </div>
     </main>

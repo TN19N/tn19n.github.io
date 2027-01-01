@@ -1,0 +1,48 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<header class="site-header" id="site-header">
+  <div class="nav wrap">
+    <a href="#" class="brand" aria-label="Mustapha Annouaoui, home">
+      ma<span>.</span>
+    </a>
+    <nav aria-label="Main navigation" class="nav-links">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-controls">
+      <button
+        type="button"
+        class="cmd-trigger"
+        id="cmd-trigger"
+        aria-label="Open command menu (Command K)"
+        title="Command menu (⌘K)"
+      >
+        <Icon name="search" size={13} />
+        <span class="cmd-label">Menu</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button
+        type="button"
+        class="icon-btn theme-toggle"
+        id="theme-toggle"
+        aria-label="Switch color theme"
+        aria-pressed="false"
+        title="Toggle Parchment / Midnight Forest"
+      >
+        <span class="theme-icon-dark">
+          <Icon name="moon" size={15} />
+        </span>
+        <span class="theme-icon-light">
+          <Icon name="sun" size={15} />
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scroll-progress-bar"></span>
+  </div>
+</header>

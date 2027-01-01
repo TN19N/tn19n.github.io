@@ -1,0 +1,227 @@
+---
+import profile from "../data/profile.json";
+import Icon from "./Icon.astro";
+
+const cmdActions = [
+  {
+    id: "work",
+    group: "Navigate",
+    label: "Go to Professional Work",
+    hint: "ORA Cash Pro, Ora Cash, Kooul",
+    action: "scroll",
+    target: "#work",
+    icon: "layers",
+  },
+  {
+    id: "projects",
+    group: "Navigate",
+    label: "Go to Selected Projects",
+    hint: "Quran Everywhere, ft_transcendence, WebServ",
+    action: "scroll",
+    target: "#projects",
+    icon: "terminal",
+  },
+  {
+    id: "about",
+    group: "Navigate",
+    label: "Go to About & Skills",
+    hint: "Timeline, 1337, tech stack",
+    action: "scroll",
+    target: "#about",
+    icon: "braces",
+  },
+  {
+    id: "contact",
+    group: "Navigate",
+    label: "Go to Contact",
+    hint: profile.email,
+    action: "scroll",
+    target: "#contact",
+    icon: "mail",
+  },
+  {
+    id: "play-pong",
+    group: "Surprise",
+    label: "Play Pong (ft_transcendence)",
+    hint: "Launch playable canvas game",
+    action: "pong",
+    target: "",
+    icon: "play",
+  },
+  {
+    id: "toggle-theme",
+    group: "Actions",
+    label: "Toggle Parchment / Midnight Forest theme",
+    hint: "Light & dark reading modes",
+    action: "theme",
+    target: "",
+    icon: "moon",
+  },
+  {
+    id: "copy-email",
+    group: "Actions",
+    label: "Copy email address",
+    hint: profile.email,
+    action: "copy",
+    target: profile.email,
+    icon: "copy",
+  },
+  {
+    id: "copy-phone",
+    group: "Actions",
+    label: "Copy phone number",
+    hint: profile.phone,
+    action: "copy",
+    target: profile.phone,
+    icon: "phone",
+  },
+  {
+    id: "download-cv",
+    group: "Actions",
+    label: "Download 1-page CV (PDF)",
+    hint: "Mustapha_Annouaoui_CV.pdf",
+    action: "download",
+    target: "/Mustapha_Annouaoui_CV.pdf",
+    icon: "download",
+  },
+  {
+    id: "ora-play",
+    group: "Links",
+    label: "ORA Cash Pro on Google Play",
+    hint: "External link",
+    action: "external",
+    target: profile.flagship.url,
+    icon: "smartphone",
+  },
+  {
+    id: "quran-web",
+    group: "Links",
+    label: "Quran Everywhere Web",
+    hint: "quraneverywhere.com",
+    action: "external",
+    target: "https://quraneverywhere.com",
+    icon: "globe",
+  },
+  {
+    id: "github",
+    group: "Links",
+    label: "GitHub profile (@TN19N)",
+    hint: "github.com/TN19N",
+    action: "external",
+    target: profile.github,
+    icon: "github",
+  },
+  {
+    id: "linkedin",
+    group: "Links",
+    label: "LinkedIn profile",
+    hint: "linkedin.com/in/mustapha-annouaoui",
+    action: "external",
+    target: profile.linkedin,
+    icon: "linkedin",
+  },
+  {
+    id: "source",
+    group: "Links",
+    label: "View portfolio source code",
+    hint: "TN19N/tn19n.github.io",
+    action: "external",
+    target: "https://github.com/TN19N/tn19n.github.io",
+    icon: "arrow-up-right",
+  },
+] as const;
+---
+
+<div
+  class="modal-backdrop"
+  id="cmd-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command palette"
+  hidden
+>
+  <div class="cmd-dialog">
+    <div class="cmd-input-row">
+      <Icon name="search" size={16} />
+      <input
+        type="text"
+        id="cmd-input"
+        placeholder="Type a command or jump to..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search commands"
+      />
+      <button
+        type="button"
+        class="cmd-close"
+        id="cmd-close"
+        aria-label="Close command menu"
+      >
+        Esc
+      </button>
+    </div>
+    <ul class="cmd-list" id="cmd-list" role="listbox">
+      {cmdActions.map((item, idx) => (
+        <li
+          role="option"
+          aria-selected={idx === 0 ? "true" : "false"}
+          data-cmd-item
+          data-action={item.action}
+          data-target={item.target}
+          data-search={`${item.group} ${item.label} ${item.hint}`.toLowerCase()}
+          class:list={["cmd-item", idx === 0 && "is-selected"]}
+          tabindex="-1"
+        >
+          <span class="cmd-item-icon">
+            <Icon name={item.icon} size={15} />
+          </span>
+          <span class="cmd-item-copy">
+            <strong>{item.label}</strong>
+            <small>{item.hint}</small>
+          </span>
+          <span class="cmd-item-group">{item.group}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="cmd-empty" id="cmd-empty" hidden>No matching commands.</p>
+    <div class="cmd-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> select</span>
+      <span><kbd>Esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal-backdrop lightbox-backdrop"
+  id="lightbox-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Quran Everywhere screenshot preview"
+  hidden
+>
+  <div class="lightbox-dialog">
+    <div class="lightbox-bar">
+      <span>Quran Everywhere — Two-page Mushaf spread with color-coded Tajweed</span>
+      <button
+        type="button"
+        class="icon-btn"
+        id="lightbox-close"
+        aria-label="Close image preview"
+      >
+        <Icon name="x" size={16} />
+      </button>
+    </div>
+    <img
+      src="/images/quran-everywhere.webp"
+      alt="Quran Everywhere two-page Mushaf spread with color-coded Tajweed"
+      width="960"
+      height="540"
+    />
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <Icon name="check" size={14} />
+  <span id="toast-msg">Copied</span>
+</div>

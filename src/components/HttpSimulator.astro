@@ -1,0 +1,135 @@
+---
+import { httpRoutes } from "../data/extras";
+---
+
+<div class="http-sim" data-http-sim>
+  <div class="http-chrome">
+    <div class="http-dots" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </div>
+    <span class="http-host">webserv · 127.0.0.1:8080</span>
+    <span class="http-badge">SIMULATED TRACE</span>
+  </div>
+
+  <div class="http-routes" role="tablist" aria-label="Sample HTTP/1.1 routes">
+    {httpRoutes.map((route, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`http-tab-${route.id}`}
+        aria-controls={`http-panel-${route.id}`}
+        aria-selected={idx === 0 ? "true" : "false"}
+        tabindex={idx === 0 ? "0" : "-1"}
+        class:list={["http-route-pill", idx === 0 && "is-active"]}
+        data-http-tab={route.id}
+      >
+        <span class={`method-${route.method.toLowerCase()}`}>{route.method}</span>{" "}
+        {route.path}
+      </button>
+    ))}
+  </div>
+
+  <div class="http-body">
+    {httpRoutes.map((route, idx) => (
+      <div
+        role="tabpanel"
+        id={`http-panel-${route.id}`}
+        aria-labelledby={`http-tab-${route.id}`}
+        hidden={idx !== 0}
+        class="http-panel"
+        data-http-panel={route.id}
+      >
+        <div class="http-status-row">
+          <span class:list={["status-pill", `tone-${route.tone}`]}>
+            {route.statusCode} {route.statusText}
+          </span>
+          <span class="http-meta-small">
+            {route.handler} · {route.latency}
+          </span>
+          <div class="http-view-toggle" role="group" aria-label="Inspect frame">
+            <button
+              type="button"
+              class="frame-btn is-active"
+              data-frame-switch="res"
+            >
+              Res
+            </button>
+            <button type="button" class="frame-btn" data-frame-switch="req">
+              Req
+            </button>
+          </div>
+        </div>
+
+        <div class="http-trace" title="Multiplexed server pipeline">
+          {route.trace}
+        </div>
+
+        <div class="http-frame" data-frame-view="res">
+          <pre><code>{route.responseHeaders.join("\n")}{route.responseBody ? `\n\n${route.responseBody}` : ""}</code></pre>
+        </div>
+        <div class="http-frame" data-frame-view="req" hidden>
+          <pre><code>{route.requestRaw}</code></pre>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const sim = document.querySelector<HTMLElement>("[data-http-sim]");
+  if (sim) {
+    const tabs = [...sim.querySelectorAll<HTMLButtonElement>("[data-http-tab]")];
+    const panels = [...sim.querySelectorAll<HTMLElement>("[data-http-panel]")];
+
+    const activate = (id: string, focusTab = false) => {
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute("data-http-tab") === id;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        const active = panel.getAttribute("data-http-panel") === id;
+        panel.hidden = !active;
+        if (active) {
+          panel.classList.remove("is-replaying");
+          void panel.offsetWidth;
+          panel.classList.add("is-replaying");
+        }
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        activate(tab.getAttribute("data-http-tab") || "root");
+      });
+      tab.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const nextIdx =
+          e.key === "ArrowRight"
+            ? (index + 1) % tabs.length
+            : (index - 1 + tabs.length) % tabs.length;
+        activate(tabs[nextIdx].getAttribute("data-http-tab") || "root", true);
+      });
+    });
+
+    panels.forEach((panel) => {
+      const btns = [...panel.querySelectorAll<HTMLButtonElement>("[data-frame-switch]")];
+      const frames = [...panel.querySelectorAll<HTMLElement>("[data-frame-view]")];
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-frame-switch");
+          btns.forEach((b) =>
+            b.classList.toggle("is-active", b.getAttribute("data-frame-switch") === target),
+          );
+          frames.forEach((f) => {
+            f.hidden = f.getAttribute("data-frame-view") !== target;
+          });
+        });
+      });
+    });
+  }
+</script>
