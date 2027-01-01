@@ -225,6 +225,19 @@ export interface TimelineEntry {
   highlight?: boolean;
 }
 
+export const competitiveProfile = {
+  platform: "CodinGame",
+  handle: "TN19N",
+  url: "https://www.codingame.com/profile/a64f477a5805d66f7aaf70c98e1fbe604401084",
+  badge: "Top 0.01% globally",
+  rank: "#376",
+  totalPlayers: "5.1M+",
+  level: "34",
+  achievements: "120",
+  summary:
+    "Competitive programming and bot-AI challenges across multiplayer arenas, optimization, contests, clash battles, and code golf.",
+};
+
 export const timeline: TimelineEntry[] = [
   {
     date: "Dec 2023 – Present",
@@ -239,7 +252,7 @@ export const timeline: TimelineEntry[] = [
     title: "Quran Everywhere",
     place: "5 platforms · 3,000+ downloads",
     detail:
-      "Built and shipped an offline-first Flutter Quran reader across Web, Play Store, Microsoft Store, Snap Store, and AppGallery.",
+      "Built and shipped an offline-first Flutter Quran reader across Web, App Store, Play Store, Microsoft Store, Snap Store, and AppGallery.",
   },
   {
     date: "Jan 2021 – Jan 2025",

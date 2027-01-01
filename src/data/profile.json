@@ -105,13 +105,17 @@
       "name": "Quran Everywhere",
       "type": "SHIPPED CROSS-PLATFORM APP",
       "badge": "3,000+ downloads · 5 platforms",
-      "summary": "Offline-first Quran reader with 3,000+ downloads across Android, Web, Linux, and Windows.",
-      "detail": "Built and published solo in Flutter & Dart with Uthmani & IndoPak scripts, Tajweed coloring, offline tafsir, 12 reciters with offline audio, memorization drills, Khatmah plans, optional cross-device sync, and 5 UI languages (AR, EN, ID, TR, UR).",
-      "cvDetail": "Built and published solo with <b>Flutter & Dart</b>; reached <b>3,000+ downloads</b> across 5 platforms. Features Uthmani & IndoPak scripts, Tajweed coloring, <b>offline tafsir</b>, 12 reciters with offline audio, memorization drills, Khatmah plans, <b>optional cross-device sync</b>, and 5 UI languages (AR, EN, ID, TR, UR).",
+      "summary": "Offline-first Quran reader with 3,000+ downloads across iOS, Android, Web, Linux, and Windows.",
+      "detail": "Built and published solo in Flutter & Dart with Uthmani & IndoPak scripts, Tajweed coloring, offline tafsir, 25 reciters with offline audio, memorization drills, Khatmah plans, optional cross-device sync, and 5 UI languages (AR, EN, ID, TR, UR).",
+      "cvDetail": "Built and published solo with <b>Flutter & Dart</b>; reached <b>3,000+ downloads</b> across 5 platforms. Features Uthmani & IndoPak scripts, Tajweed coloring, <b>offline tafsir</b>, 25 reciters with offline audio, memorization drills, Khatmah plans, <b>optional cross-device sync</b>, and 5 UI languages (AR, EN, ID, TR, UR).",
       "tags": ["Flutter", "Dart", "Offline-First", "Cross-Platform"],
       "url": "https://quraneverywhere.com",
       "links": [
         { "label": "Web", "url": "https://quraneverywhere.com" },
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/app/quran-everywhere/id6850835510"
+        },
         {
           "label": "Play Store",
           "url": "https://play.google.com/store/apps/details?id=com.quraneverywhere.quraneverywhere"

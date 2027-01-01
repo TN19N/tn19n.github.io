@@ -1,6 +1,6 @@
 ---
 import profile from "../data/profile.json";
-import { archiveRepos, productLinks, timeline } from "../data/extras";
+import { archiveRepos, competitiveProfile, productLinks, timeline } from "../data/extras";
 import Header from "../components/Header.astro";
 import Icon from "../components/Icon.astro";
 import OraArchitecture from "../components/OraArchitecture.astro";
@@ -36,7 +36,7 @@ const personJsonLd = JSON.stringify({
     "@type": "CollegeOrUniversity",
     name: profile.education[0].school,
   },
-  sameAs: [profile.github, profile.linkedin],
+  sameAs: [profile.github, profile.linkedin, competitiveProfile.url],
 });
 ---
 
@@ -514,6 +514,44 @@ const personJsonLd = JSON.stringify({
                 </div>
               ))}
             </div>
+
+            <a
+              class="cp-card"
+              href={competitiveProfile.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="cp-top">
+                <span class="mono">
+                  <Icon name="trophy" size={12} /> COMPETITIVE PROGRAMMING
+                </span>
+                <span class="project-badge">{competitiveProfile.badge}</span>
+              </div>
+              <div class="cp-head">
+                <h3>
+                  {competitiveProfile.platform} · @{competitiveProfile.handle}
+                </h3>
+                <Icon name="arrow-up-right" size={16} />
+              </div>
+              <p class="cp-desc">{competitiveProfile.summary}</p>
+              <dl class="cp-stats">
+                <div>
+                  <dt>Global Rank</dt>
+                  <dd>
+                    {competitiveProfile.rank}
+                    <small> / {competitiveProfile.totalPlayers}</small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Level</dt>
+                  <dd>{competitiveProfile.level}</dd>
+                </div>
+                <div>
+                  <dt>Achievements</dt>
+                  <dd>{competitiveProfile.achievements}</dd>
+                </div>
+              </dl>
+            </a>
           </div>
         </div>
       </section>
@@ -584,6 +622,15 @@ const personJsonLd = JSON.stringify({
               >
                 <Icon name="github" size={14} />
                 GitHub
+                <Icon name="arrow-up-right" size={13} />
+              </a>
+              <a
+                href={competitiveProfile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="trophy" size={14} />
+                CodinGame
                 <Icon name="arrow-up-right" size={13} />
               </a>
               <a href="/Mustapha_Annouaoui_CV.pdf" download>
